@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Students</title></head>
+<body>
+    <h2>Registered Students</h2>
+
+    <form th:action="@{/students/search}" method="get">
+        <input type="text" name="name" placeholder="Search by name">
+        <button type="submit">Search</button>
+    </form>
+
+    <p><a th:href="@{/students/new}">+ Add Student</a> | <a th:href="@{/}">Home</a></p>
+
+    <table border="1" cellpadding="6">
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td><a th:href="@{/students/{id}(id=${s.id})}" th:text="${s.name}"></a></td>
+            <td th:text="${s.email}"></td>
+            <td th:text="${s.course}"></td>
+            <td>
+                <a th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a> |
+                <a th:href="@{/students/delete/{id}(id=${s.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+    <p th:if="${#lists.isEmpty(students)}">No students found.</p>
+</body>
+</html>
